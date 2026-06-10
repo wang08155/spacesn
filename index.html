@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpaceSniffer下载 - 免费磁盘空间分析工具 | 中文版官网 | C盘清理可视化神器</title>
+  <meta name="description" content="SpaceSniffer免费下载，一款可视化磁盘空间分析工具，采用Treemap树状图直观展示硬盘文件占用情况。免安装绿色版，支持Windows 7/8/10/11，快速定位大文件，轻松清理C盘空间不足问题。" />
+  <meta name="keywords" content="SpaceSniffer下载,SpaceSniffer中文版,SpaceSniffer官网,磁盘空间分析工具,磁盘分析软件,C盘清理工具,C盘满了怎么清理,磁盘可视化工具,硬盘空间分析,文件占用分析,免安装磁盘分析,绿色软件,磁盘空间不足,大文件查找,磁盘空间查看器,Treemap磁盘分析,可视化磁盘分析,磁盘清理软件,Windows磁盘分析,C盘空间不足" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="SpaceSniffer" />
+  <link rel="canonical" href="" />
+  <meta property="og:title" content="SpaceSniffer下载 - 免费磁盘空间分析可视化工具中文版" />
+  <meta property="og:description" content="SpaceSniffer免费下载，可视化磁盘空间分析工具，Treemap树状图直观展示硬盘文件占用，免安装绿色版，快速清理C盘。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta name="baidu-site-verification" content="" />
+  <link rel="preconnect" href="https://fonts.googleapis.cn" />
+  <link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin />
+  <link href="https://fonts.googleapis.cn/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --color-primary: #0f172a;
+      --color-accent: #3b82f6;
+      --color-orange: #f97316;
+      --color-green: #22c55e;
+      --color-light: #f8fafc;
+      --color-text: #334155;
+      --color-text-light: #94a3b8;
+      --color-border: #e2e8f0;
+      --font-cn: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-en: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-cn);
+      color: var(--color-text);
+      background: #fff;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ========== NAV ========== */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(59, 130, 246, 0.15);
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 24px; height: 64px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: #fff;
+    }
+    .nav-logo-icon {
+      width: 32px; height: 32px; border-radius: 6px;
+      background: linear-gradient(135deg, var(--color-accent), var(--color-orange));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-en); font-weight: 800; font-size: 14px; color: #fff;
+    }
+    .nav-logo-text {
+      font-weight: 700; font-size: 18px; font-family: var(--font-en);
+      letter-spacing: -0.5px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a {
+      color: rgba(255,255,255,0.7); text-decoration: none; font-size: 14px;
+      font-weight: 500; transition: color 0.3s var(--ease);
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-download-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--color-orange); color: #fff;
+      padding: 8px 20px; border-radius: 8px; font-size: 14px; font-weight: 600;
+      text-decoration: none; transition: all 0.3s var(--ease);
+    }
+    .nav-download-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(249, 115, 22, 0.4);
+    }
+    .nav-mobile-btn {
+      display: none; background: none; border: none; color: #fff;
+      cursor: pointer; padding: 4px;
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      background: var(--color-primary);
+      padding: 140px 24px 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 600px 400px at 20% 50%, rgba(59, 130, 246, 0.12), transparent),
+        radial-gradient(ellipse 500px 300px at 80% 30%, rgba(249, 115, 22, 0.08), transparent);
+    }
+    .hero-grid-bg {
+      position: absolute; inset: 0; opacity: 0.04;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .hero-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+      align-items: center; position: relative; z-index: 1;
+    }
+    .hero-content h1 {
+      font-size: 48px; font-weight: 900; color: #fff;
+      line-height: 1.2; margin-bottom: 8px; letter-spacing: -1px;
+    }
+    .hero-content h1 span { color: var(--color-accent); }
+    .hero-subtitle {
+      font-size: 20px; color: rgba(255,255,255,0.7);
+      margin-bottom: 32px; line-height: 1.6; max-width: 520px;
+    }
+    .hero-actions { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--color-orange); color: #fff;
+      padding: 16px 36px; border-radius: 12px; font-size: 18px;
+      font-weight: 700; text-decoration: none; border: none; cursor: pointer;
+      transition: all 0.3s var(--ease);
+      box-shadow: 0 4px 24px rgba(249, 115, 22, 0.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 8px 32px rgba(249, 115, 22, 0.5);
+    }
+    .btn-primary svg { width: 20px; height: 20px; }
+    .hero-badges { display: flex; gap: 12px; flex-wrap: wrap; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.8);
+      padding: 6px 14px; border-radius: 20px; font-size: 13px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .badge-green { color: var(--color-green); border-color: rgba(34,197,94,0.3); }
+    .badge-blue { color: var(--color-accent); border-color: rgba(59,130,246,0.3); }
+
+    /* Hero Screenshot */
+    .hero-visual { position: relative; display: flex; align-items: center; justify-content: center; }
+    .hero-screenshot {
+      width: 100%; max-width: 560px; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.05);
+      transition: transform 0.5s var(--ease);
+    }
+    .hero-screenshot:hover { transform: scale(1.02); }
+
+    /* ========== FEATURES ========== */
+    .features {
+      padding: 100px 24px; background: var(--color-light);
+    }
+    .section-header {
+      text-align: center; margin-bottom: 60px;
+    }
+    .section-label {
+      display: inline-block; font-size: 13px; font-weight: 600;
+      color: var(--color-accent); text-transform: uppercase;
+      letter-spacing: 2px; margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: 36px; font-weight: 800; color: var(--color-primary);
+      line-height: 1.3; margin-bottom: 16px;
+    }
+    .section-desc {
+      font-size: 16px; color: var(--color-text-light);
+      max-width: 600px; margin: 0 auto;
+    }
+    .features-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
+    }
+    .feature-card {
+      background: #fff; border-radius: 12px; padding: 36px;
+      border: 1px solid var(--color-border);
+      transition: all 0.3s var(--ease);
+    }
+    .feature-card:hover {
+      border-color: rgba(59, 130, 246, 0.3);
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+      transform: translateY(-2px);
+    }
+    .feature-icon {
+      width: 48px; height: 48px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px; font-size: 22px;
+    }
+    .feature-icon.blue { background: rgba(59,130,246,0.1); color: var(--color-accent); }
+    .feature-icon.orange { background: rgba(249,115,22,0.1); color: var(--color-orange); }
+    .feature-icon.green { background: rgba(34,197,94,0.1); color: var(--color-green); }
+    .feature-icon.purple { background: rgba(139,92,246,0.1); color: #8b5cf6; }
+    .feature-card h3 {
+      font-size: 20px; font-weight: 700; color: var(--color-primary);
+      margin-bottom: 10px;
+    }
+    .feature-card p {
+      font-size: 15px; color: var(--color-text-light); line-height: 1.7;
+    }
+
+    /* ========== TUTORIAL ========== */
+    .tutorial {
+      padding: 100px 24px; background: #fff;
+    }
+    .steps {
+      max-width: 900px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+    }
+    .step {
+      text-align: center; position: relative; padding: 32px 20px;
+    }
+    .step:not(:last-child)::after {
+      content: ''; position: absolute; top: 52px; right: -12px;
+      width: 24px; height: 2px; background: var(--color-border);
+    }
+    .step-num {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--color-primary); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: var(--font-en); font-weight: 700; font-size: 16px;
+      margin-bottom: 16px;
+    }
+    .step-icon {
+      font-size: 32px; margin-bottom: 12px; display: block;
+    }
+    .step h3 {
+      font-size: 17px; font-weight: 700; color: var(--color-primary);
+      margin-bottom: 8px;
+    }
+    .step p {
+      font-size: 14px; color: var(--color-text-light); line-height: 1.6;
+    }
+    /* Tutorial Screenshot */
+    .tutorial-preview {
+      max-width: 900px; margin: 48px auto 0; text-align: center;
+    }
+    .tutorial-preview-img {
+      width: 100%; border-radius: 12px;
+      border: 1px solid var(--color-border);
+      box-shadow: 0 12px 40px rgba(15, 23, 42, 0.08);
+      transition: transform 0.5s var(--ease);
+    }
+    .tutorial-preview-img:hover { transform: scale(1.01); }
+    .tutorial-preview-caption {
+      margin-top: 16px; font-size: 14px; color: var(--color-text-light);
+    }
+
+    /* ========== HIGHLIGHTS ========== */
+    .highlights {
+      padding: 100px 24px; background: var(--color-primary);
+      color: #fff;
+    }
+    .highlights .section-title { color: #fff; }
+    .highlights .section-desc { color: rgba(255,255,255,0.6); }
+    .compare-table {
+      max-width: 900px; margin: 0 auto;
+      border-radius: 12px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .compare-table table {
+      width: 100%; border-collapse: collapse; font-size: 15px;
+    }
+    .compare-table th, .compare-table td {
+      padding: 16px 24px; text-align: left;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .compare-table th {
+      background: rgba(59,130,246,0.15); color: var(--color-accent);
+      font-weight: 600; font-size: 14px; text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .compare-table th:first-child { color: rgba(255,255,255,0.5); }
+    .compare-table td { color: rgba(255,255,255,0.8); }
+    .compare-table td:first-child { color: rgba(255,255,255,0.5); font-weight: 500; }
+    .compare-table tr:hover td { background: rgba(255,255,255,0.03); }
+    .check-yes { color: var(--color-green); font-weight: 700; font-size: 18px; }
+    .check-no { color: rgba(255,255,255,0.2); }
+    .highlight-tag {
+      display: inline-block; background: rgba(249,115,22,0.2); color: var(--color-orange);
+      padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600;
+    }
+
+    /* ========== FAQ ========== */
+    .faq {
+      padding: 100px 24px; background: var(--color-light);
+    }
+    .faq-list {
+      max-width: 800px; margin: 0 auto;
+    }
+    .faq-item {
+      background: #fff; border-radius: 10px;
+      border: 1px solid var(--color-border);
+      margin-bottom: 12px; overflow: hidden;
+      transition: all 0.3s var(--ease);
+    }
+    .faq-item:hover { border-color: rgba(59,130,246,0.3); }
+    .faq-question {
+      width: 100%; padding: 20px 24px;
+      background: none; border: none; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 16px; font-weight: 600; color: var(--color-primary);
+      text-align: left; font-family: var(--font-cn);
+    }
+    .faq-question::after {
+      content: '+'; font-size: 22px; font-weight: 300;
+      color: var(--color-text-light); transition: transform 0.3s var(--ease);
+      flex-shrink: 0; margin-left: 16px;
+    }
+    .faq-item.active .faq-question::after { transform: rotate(45deg); }
+    .faq-answer {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.4s var(--ease);
+    }
+    .faq-answer-inner {
+      padding: 0 24px 20px; font-size: 15px;
+      color: var(--color-text-light); line-height: 1.8;
+    }
+
+    /* ========== CTA ========== */
+    .cta {
+      padding: 100px 24px; background: #fff;
+      text-align: center;
+    }
+    .cta-box {
+      max-width: 700px; margin: 0 auto;
+      background: var(--color-primary); border-radius: 20px;
+      padding: 64px 48px; position: relative; overflow: hidden;
+    }
+    .cta-box::before {
+      content: ''; position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 400px 300px at 30% 50%, rgba(59,130,246,0.15), transparent),
+        radial-gradient(ellipse 300px 200px at 70% 80%, rgba(249,115,22,0.1), transparent);
+    }
+    .cta-box > * { position: relative; z-index: 1; }
+    .cta-box h2 { font-size: 32px; font-weight: 800; color: #fff; margin-bottom: 12px; }
+    .cta-box p { font-size: 16px; color: rgba(255,255,255,0.6); margin-bottom: 32px; }
+
+    /* ========== FOOTER ========== */
+    .footer {
+      background: var(--color-primary); padding: 48px 24px 32px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto;
+    }
+    .footer-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      flex-wrap: wrap; gap: 32px; margin-bottom: 32px;
+    }
+    .footer-brand {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+    }
+    .footer-brand-icon {
+      width: 28px; height: 28px; border-radius: 5px;
+      background: linear-gradient(135deg, var(--color-accent), var(--color-orange));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-en); font-weight: 800; font-size: 12px; color: #fff;
+    }
+    .footer-brand-text { font-weight: 700; color: #fff; font-size: 16px; font-family: var(--font-en); }
+    .footer-desc { font-size: 14px; color: rgba(255,255,255,0.4); max-width: 400px; line-height: 1.7; }
+    .footer-links { display: flex; gap: 48px; }
+    .footer-links-col h4 {
+      font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.5);
+      text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;
+    }
+    .footer-links-col a {
+      display: block; font-size: 14px; color: rgba(255,255,255,0.4);
+      text-decoration: none; margin-bottom: 8px; transition: color 0.2s;
+    }
+    .footer-links-col a:hover { color: rgba(255,255,255,0.8); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06); padding-top: 20px;
+      font-size: 13px; color: rgba(255,255,255,0.25); line-height: 1.8;
+    }
+    .seo-keywords {
+      font-size: 12px; color: rgba(255,255,255,0.15); line-height: 2;
+      margin-top: 16px;
+    }
+
+    /* ========== SCROLL REVEAL ========== */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: all 0.7s var(--ease);
+    }
+    .reveal.visible {
+      opacity: 1; transform: translateY(0);
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .hero-subtitle { margin: 0 auto 32px; }
+      .hero-actions { justify-content: center; }
+      .hero-badges { justify-content: center; }
+      .hero-visual { max-width: 500px; margin: 0 auto; }
+      .hero-screenshot { max-width: 100%; }
+      .hero-content h1 { font-size: 36px; }
+      .features-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .step:not(:last-child)::after { display: none; }
+      .nav-links { display: none; }
+      .nav-mobile-btn { display: block; }
+      .compare-table { font-size: 13px; }
+      .compare-table th, .compare-table td { padding: 12px 14px; }
+    }
+    @media (max-width: 600px) {
+      .hero { padding: 120px 16px 60px; }
+      .hero-content h1 { font-size: 28px; }
+      .hero-subtitle { font-size: 16px; }
+      .btn-primary { padding: 14px 28px; font-size: 16px; }
+      .section-title { font-size: 28px; }
+      .steps { grid-template-columns: 1fr; }
+      .cta-box { padding: 48px 24px; }
+      .cta-box h2 { font-size: 24px; }
+      .footer-links { flex-direction: column; gap: 24px; }
+      .compare-table { overflow-x: auto; display: block; }
+    }
+
+    /* ========== MOBILE NAV ========== */
+    .nav-mobile-menu {
+      display: none; position: fixed; top: 64px; left: 0; right: 0;
+      background: rgba(15,23,42,0.98); backdrop-filter: blur(12px);
+      padding: 16px 24px; z-index: 99;
+      border-bottom: 1px solid rgba(59,130,246,0.15);
+    }
+    .nav-mobile-menu.open { display: flex; flex-direction: column; gap: 12px; }
+    .nav-mobile-menu a {
+      color: rgba(255,255,255,0.7); text-decoration: none;
+      font-size: 15px; font-weight: 500; padding: 8px 0;
+    }
+  </style>
+
+  <!-- Baidu SEO: 结构化数据 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SpaceSniffer",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Windows",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "CNY"
+    },
+    "description": "SpaceSniffer是一款免费的磁盘空间可视化分析工具，采用Treemap树状图直观展示硬盘文件占用情况，免安装绿色版，支持Windows 7/8/10/11。",
+    "softwareVersion": "1.3.0.2",
+    "fileSize": "2.1MB",
+    "inLanguage": "zh-CN"
+  }
+  </script>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-icon">SS</div>
+        <span class="nav-logo-text">SpaceSniffer</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">核心功能</a>
+        <a href="#tutorial">使用教程</a>
+        <a href="#highlights">软件亮点</a>
+        <a href="#faq">常见问题</a>
+        <a href="https://pan.baidu.com/s/1VU_bE4_REB9CucI_2CeZNg?pwd=8888" class="nav-download-btn" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          免费下载
+        </a>
+      </div>
+      <button class="nav-mobile-btn" onclick="toggleMobileNav()" aria-label="菜单">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div class="nav-mobile-menu" id="mobileMenu">
+    <a href="#features" onclick="closeMobileNav()">核心功能</a>
+    <a href="#tutorial" onclick="closeMobileNav()">使用教程</a>
+    <a href="#highlights" onclick="closeMobileNav()">软件亮点</a>
+    <a href="#faq" onclick="closeMobileNav()">常见问题</a>
+    <a href="https://pan.baidu.com/s/1VU_bE4_REB9CucI_2CeZNg?pwd=8888" target="_blank" rel="noopener" style="color:#f97316;font-weight:600;">免费下载 SpaceSniffer</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <h1>可视化磁盘空间<br/><span>一目了然</span></h1>
+        <p class="hero-subtitle">SpaceSniffer — 免费的磁盘空间分析工具，采用 Treemap 树状图直观展示硬盘文件占用情况，快速定位大文件，轻松解决 C 盘空间不足难题。</p>
+        <div class="hero-actions">
+          <a href="https://pan.baidu.com/s/1VU_bE4_REB9CucI_2CeZNg?pwd=8888" class="btn-primary" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            免费下载 SpaceSniffer
+          </a>
+        </div>
+        <div class="hero-badges">
+          <span class="badge badge-green">&#10003; 完全免费</span>
+          <span class="badge badge-green">&#10003; 安全无广告</span>
+          <span class="badge badge-blue">v2.2.0.27</span>
+          <span class="badge">仅 2.1 MB</span>
+          <span class="badge">免安装绿色版</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="assets/QQ_1781081639003.png" alt="SpaceSniffer磁盘选择界面 - 选择要扫描的磁盘分区" class="hero-screenshot" />
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <div class="section-header reveal">
+      <span class="section-label">Core Features</span>
+      <h2 class="section-title">SpaceSniffer 核心功能</h2>
+      <p class="section-desc">四大核心能力，让磁盘空间分析从繁琐变直观，从猜测变精准</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon blue">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="5"/><rect x="14" y="20" width="7" height="1"/></svg>
+        </div>
+        <h3>可视化磁盘分析</h3>
+        <p>采用 Treemap 树状图技术，将磁盘文件和文件夹以不同大小、颜色的方块矩阵展示。方块面积越大代表占用空间越多，橙色代表文件夹、蓝色代表文件、绿色代表剩余空间，硬盘使用情况一目了然。</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon orange">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <h3>极速扫描引擎</h3>
+        <p>多线程并行扫描技术，50GB 数据仅需 8 秒，1TB 硬盘约 92 秒完成全盘分析。扫描过程中实时动态加载结果，无需等待全程完成即可提前查看和处理大文件，且资源占用极低。</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon green">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <h3>智能筛选过滤</h3>
+        <p>支持按文件类型（*.mp4;*.log）、文件大小（>1gb; <100mb）、修改时间（<3months）等条件组合筛选。精准定位视频缓存、日志文件、临时文件等空间占用大户，一键找到隐藏的大文件。</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon purple">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        </div>
+        <h3>绿色便携免安装</h3>
+        <p>软件体积仅 2.1MB，无需安装，解压即用，不写注册表。可存入 U 盘随身携带，随时帮助分析任意电脑的磁盘空间。完美支持 Windows 7/8/10/11 全版本，32 位和 64 位系统。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TUTORIAL -->
+  <section class="tutorial" id="tutorial">
+    <div class="section-header reveal">
+      <span class="section-label">How to Use</span>
+      <h2 class="section-title">SpaceSniffer 使用教程</h2>
+      <p class="section-desc">简单四步，从下载到清理，5 分钟掌控磁盘全貌</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <span class="step-num">1</span>
+        <span class="step-icon">&#128229;</span>
+        <h3>下载解压</h3>
+        <p>点击下载按钮获取 SpaceSniffer 压缩包，解压到任意文件夹，双击 SpaceSniffer.exe 即可运行，无需安装。</p>
+      </div>
+      <div class="step reveal">
+        <span class="step-num">2</span>
+        <span class="step-icon">&#128187;</span>
+        <h3>选择磁盘</h3>
+        <p>启动后选择要分析的磁盘分区（如 C 盘、D 盘）或指定文件夹，点击 Start 开始扫描分析。</p>
+      </div>
+      <div class="step reveal">
+        <span class="step-num">3</span>
+        <span class="step-icon">&#128269;</span>
+        <h3>查看分析</h3>
+        <p>扫描完成后，彩色方块矩阵直观展示文件占用情况。双击方块可深入查看子目录，滚轮缩放视图。</p>
+      </div>
+      <div class="step reveal">
+        <span class="step-num">4</span>
+        <span class="step-icon">&#128465;</span>
+        <h3>清理释放</h3>
+        <p>找到无用大文件后，右键点击方块即可删除、移动或打开文件位置，精准释放磁盘空间。</p>
+      </div>
+    </div>
+    <div class="tutorial-preview reveal">
+      <img src="assets/QQ_1781081671769.png" alt="SpaceSniffer C盘扫描结果 - Treemap可视化方块矩阵展示文件占用" class="tutorial-preview-img" />
+      <p class="tutorial-preview-caption">SpaceSniffer 扫描 C 盘后的可视化结果 — 方块越大，文件占用空间越多，一目了然</p>
+    </div>
+  </section>
+  <section class="highlights" id="highlights">
+    <div class="section-header reveal">
+      <span class="section-label">Why SpaceSniffer</span>
+      <h2 class="section-title">为什么选择 SpaceSniffer？</h2>
+      <p class="section-desc">对比同类磁盘分析工具，SpaceSniffer 在可视化体验和易用性上优势显著</p>
+    </div>
+    <div class="compare-table reveal">
+      <table>
+        <thead>
+          <tr>
+            <th>功能对比</th>
+            <th>SpaceSniffer</th>
+            <th>WinDirStat</th>
+            <th>TreeSize Free</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>可视化 Treemap 展示</td>
+            <td><span class="check-yes">&#10003;</span></td>
+            <td><span class="check-yes">&#10003;</span></td>
+            <td><span class="check-no">&#10007;</span></td>
+          </tr>
+          <tr>
+            <td>实时动态扫描</td>
+            <td><span class="check-yes">&#10003;</span> <span class="highlight-tag">亮点</span></td>
+            <td><span class="check-no">&#10007;</span></td>
+            <td><span class="check-no">&#10007;</span></td>
+          </tr>
+          <tr>
+            <td>免安装绿色便携</td>
+            <td><span class="check-yes">&#10003;</span></td>
+            <td><span class="check-no">&#10007;</span></td>
+            <td><span class="check-no">&#10007;</span></td>
+          </tr>
+          <tr>
+            <td>智能筛选过滤语法</td>
+            <td><span class="check-yes">&#10003;</span> <span class="highlight-tag">强大</span></td>
+            <td><span class="check-no">&#10007;</span></td>
+            <td><span class="check-yes">&#10003;</span></td>
+          </tr>
+          <tr>
+            <td>文件变动实时同步</td>
+            <td><span class="check-yes">&#10003;</span></td>
+            <td><span class="check-no">&#10007;</span></td>
+            <td><span class="check-no">&#10007;</span></td>
+          </tr>
+          <tr>
+            <td>完全免费无广告</td>
+            <td><span class="check-yes">&#10003;</span></td>
+            <td><span class="check-yes">&#10003;</span></td>
+            <td><span class="check-no">&#10007;</span> <span style="font-size:12px;color:rgba(255,255,255,0.3)">有付费版</span></td>
+          </tr>
+          <tr>
+            <td>软件体积</td>
+            <td style="color:var(--color-green);font-weight:600;">2.1 MB</td>
+            <td>~6 MB</td>
+            <td>~8 MB</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="section-header reveal">
+      <span class="section-label">FAQ</span>
+      <h2 class="section-title">SpaceSniffer 常见问题</h2>
+      <p class="section-desc">关于磁盘空间分析工具的使用疑问，这里都有答案</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-question" onclick="toggleFaq(this)">SpaceSniffer 是免费软件吗？需要付费吗？</button>
+        <div class="faq-answer"><div class="faq-answer-inner">SpaceSniffer 是一款完全免费的磁盘空间分析工具，没有任何广告、弹窗或隐藏收费项目。您可以从本站免费下载 SpaceSniffer 中文版，无需注册、无需激活，下载解压后即可直接使用。软件开源且由 Uderzo Software 持续维护更新。</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" onclick="toggleFaq(this)">SpaceSniffer 支持哪些操作系统？</button>
+        <div class="faq-answer"><div class="faq-answer-inner">SpaceSniffer 支持 Windows 7、Windows 8、Windows 8.1、Windows 10 和 Windows 11 全版本操作系统，同时兼容 32 位和 64 位系统。运行环境需要 .NET Framework 4.0 及以上版本，一般 Windows 10/11 已内置，无需额外安装。</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" onclick="toggleFaq(this)">SpaceSniffer 需要安装吗？怎么使用？</button>
+        <div class="faq-answer"><div class="faq-answer-inner">SpaceSniffer 是绿色免安装软件，下载压缩包后解压到任意文件夹，双击 SpaceSniffer.exe 即可运行，不写入注册表，不修改系统设置。您甚至可以将它放入 U 盘随身携带，随时在任何电脑上分析磁盘空间。卸载只需删除文件夹即可，不留任何残留。</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" onclick="toggleFaq(this)">C盘满了怎么清理？SpaceSniffer 能帮什么忙？</button>
+        <div class="faq-answer"><div class="faq-answer-inner">当 C 盘空间不足时，SpaceSniffer 可以帮你快速定位占用空间的大文件和文件夹。启动软件后选择 C 盘进行扫描，扫描结果以彩色方块矩阵展示——方块越大代表文件占用空间越多。你可以通过双击方块深入查看子目录，使用筛选功能（如 >1gb 找大于1GB的文件）精准定位空间"大户"，右键点击即可删除或移动无用文件，释放 C 盘空间。</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" onclick="toggleFaq(this)">SpaceSniffer 的 Treemap 可视化是什么意思？</button>
+        <div class="faq-answer"><div class="faq-answer-inner">Treemap（树状图）是一种信息可视化技术，SpaceSniffer 将磁盘中的每个文件和文件夹映射为一个矩形方块，方块的面积与文件/文件夹的大小成正比。不同颜色区分不同类型：橙色代表文件夹、蓝色代表普通文件、绿色代表剩余可用空间、灰色代表无法访问的受保护空间。这种可视化方式让你一眼就能看出哪些文件占用了最多磁盘空间，远比传统的列表查看方式直观高效。</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" onclick="toggleFaq(this)">SpaceSniffer 安全吗？会不会误删系统文件？</button>
+        <div class="faq-answer"><div class="faq-answer-inner">SpaceSniffer 本身非常安全，它是一个只读的磁盘分析工具，扫描过程不会修改或删除任何文件。当你手动右键操作删除文件时，软件会弹出确认提示，防止误操作。建议清理 C 盘时，对不熟悉的系统文件夹（如 Windows、Program Files 等）谨慎操作，优先清理下载文件夹、临时文件、浏览器缓存等明确可删的内容。</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" onclick="toggleFaq(this)">SpaceSniffer 和 WinDirStat、WizTree 有什么区别？</button>
+        <div class="faq-answer"><div class="faq-answer-inner">三款都是磁盘空间分析工具，但各有侧重：SpaceSniffer 优势在于实时动态扫描（扫描过程中即可浏览和操作）、绿色免安装（仅2.1MB）以及强大的筛选语法；WinDirStat 同样提供 Treemap 可视化，但需要安装且扫描时无法操作；WizTree 扫描速度最快（直接读取 MFT），但界面较复杂且不适合新手。综合来看，SpaceSniffer 在可视化体验、便携性和易用性上最为均衡，特别适合普通用户日常清理磁盘使用。</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" onclick="toggleFaq(this)">SpaceSniffer 中文版怎么设置？</button>
+        <div class="faq-answer"><div class="faq-answer-inner">本站提供的 SpaceSniffer 下载已包含中文语言支持。如果软件启动后显示英文界面，可通过菜单 Edit → Configuration → Language 选择简体中文即可切换为中文界面。软件还支持自定义配色方案、字体缩放等个性化设置，满足不同用户的使用偏好。</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="download">
+    <div class="cta-box reveal">
+      <h2>立即免费下载 SpaceSniffer</h2>
+      <p>可视化磁盘空间分析工具 · 中文版 · 免安装 · 仅 2.1MB · 支持 Win7/8/10/11</p>
+      <a href="https://pan.baidu.com/s/1VU_bE4_REB9CucI_2CeZNg?pwd=8888" class="btn-primary" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        免费下载 SpaceSniffer v2.2.0.27
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand">
+            <div class="footer-brand-icon">SS</div>
+            <span class="footer-brand-text">SpaceSniffer</span>
+          </div>
+          <p class="footer-desc">SpaceSniffer 是一款免费的磁盘空间可视化分析工具，帮助您直观查看硬盘文件占用情况，快速定位大文件，轻松解决磁盘空间不足问题。</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-links-col">
+            <h4>快速导航</h4>
+            <a href="#features">核心功能</a>
+            <a href="#tutorial">使用教程</a>
+            <a href="#highlights">软件亮点</a>
+            <a href="#faq">常见问题</a>
+          </div>
+          <div class="footer-links-col">
+            <h4>下载</h4>
+            <a href="https://pan.baidu.com/s/1VU_bE4_REB9CucI_2CeZNg?pwd=8888" target="_blank" rel="noopener">SpaceSniffer 免费下载</a>
+            <a href="https://pan.baidu.com/s/1VU_bE4_REB9CucI_2CeZNg?pwd=8888" target="_blank" rel="noopener">中文版下载</a>
+            <a href="https://pan.baidu.com/s/1VU_bE4_REB9CucI_2CeZNg?pwd=8888" target="_blank" rel="noopener">绿色免安装版</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 SpaceSniffer 中文站. 本站仅为 SpaceSniffer 软件信息介绍与下载引导页面，SpaceSniffer 原软件开发者为 Uderzo Software (Andrea Giancarlo Paganelli)。</p>
+        <p>免责声明：本站提供的 SpaceSniffer 下载链接仅供学习交流使用，请支持正版软件。使用本软件清理磁盘时请谨慎操作，避免误删系统重要文件。</p>
+        <div class="seo-keywords">
+          SpaceSniffer下载 | SpaceSniffer中文版 | SpaceSniffer官网 | 磁盘空间分析工具 | 磁盘分析软件 | C盘清理工具 | C盘满了怎么清理 | 磁盘可视化工具 | 硬盘空间分析 | 文件占用分析 | 磁盘清理软件 | 免安装磁盘分析 | 绿色软件 | 磁盘空间不足 | 大文件查找工具 | 磁盘空间查看器 | Treemap磁盘分析 | 可视化磁盘分析 | Windows磁盘分析 | C盘空间不足怎么办 | 电脑磁盘清理 | 磁盘空间不足清理 | SpaceSniffer使用教程 | SpaceSniffer汉化版 | 磁盘空间占用分析 | 硬盘清理工具
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ====== Scroll Reveal ======
+    (function() {
+      var reveals = document.querySelectorAll('.reveal');
+      if (!reveals.length) return;
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      reveals.forEach(function(el) { observer.observe(el); });
+    })();
+
+    // ====== FAQ Accordion ======
+    function toggleFaq(btn) {
+      var item = btn.parentElement;
+      var answer = item.querySelector('.faq-answer');
+      var isActive = item.classList.contains('active');
+      // close all
+      document.querySelectorAll('.faq-item.active').forEach(function(el) {
+        el.classList.remove('active');
+        el.querySelector('.faq-answer').style.maxHeight = null;
+      });
+      if (!isActive) {
+        item.classList.add('active');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+      }
+    }
+
+    // ====== Mobile Nav ======
+    function toggleMobileNav() {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    }
+    function closeMobileNav() {
+      document.getElementById('mobileMenu').classList.remove('open');
+    }
+  </script>
+
+</body>
+</html>
